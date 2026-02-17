@@ -1,0 +1,179 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #141414;
+    color: white;
+    overflow-x: hidden;
+    padding-top: 80px; /* Fix navbar overlap */
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+    z-index: 1000;
+}
+
+.logo {
+    color: #e50914;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-links li {
+    font-size: 14px;
+    cursor: pointer;
+    color: #e5e5e5;
+    transition: color 0.3s;
+}
+
+.nav-links li:hover {
+    color: #b3b3b3;
+}
+
+.profile-btn {
+    background: #e50914;
+    border: none;
+    padding: 6px 14px;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    background: url("images/hero.jpg") center center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding-left: 60px;
+    position: relative;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        #141414 5%,
+        transparent 40%,
+        rgba(0,0,0,0.9) 95%
+    );
+}
+
+.hero-content {
+    position: relative;
+    max-width: 500px;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+    font-size: 15px;
+    color: #e5e5e5;
+}
+
+.hero-buttons button {
+    padding: 10px 24px;
+    margin-right: 10px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.3s;
+    font-size: 16px;
+}
+
+.play-btn {
+    background: white;
+    color: black;
+}
+
+.play-btn:hover {
+    background: #e6e6e6;
+}
+
+.info-btn {
+    background: rgba(109,109,110,0.7);
+    color: white;
+}
+
+.info-btn:hover {
+    background: rgba(109,109,110,0.5);
+}
+
+/* ROWS */
+.row {
+    margin-top: 40px;
+    padding: 0 60px;
+}
+
+.row:first-of-type {
+    margin-top: -120px;
+}
+
+.row h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+/* POSTER CONTAINER */
+.row-posters {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 12px;
+    padding: 20px 0;
+    scroll-behavior: smooth;
+}
+
+.row-posters::-webkit-scrollbar {
+    display: none;
+}
+
+/* POSTERS */
+.row-posters img {
+    flex: 0 0 auto;
+    width: 200px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 4px;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.row-posters img:hover {
+    transform: scale(1.12);
+    z-index: 100;
+}
